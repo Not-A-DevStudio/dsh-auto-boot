@@ -2,6 +2,11 @@
 
 Start the DeepSeek Harness web UI automatically at boot via systemd.
 
+Curious about the design decisions, development challenges, and security trade-offs behind this feature? Check out our blog for a deep dive into the development journey and our security design.
+-> [Read more](https://not-a-devstudio.github.io/jiezhu/#/blog?id=dsh_auto_boot)
+
+
+
 ## Files
 
 | File             | Purpose                                              |
