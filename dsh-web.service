@@ -1,0 +1,33 @@
+[Unit]
+Description=DeepSeek Harness web UI (dsh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dsh
+Group=dsh
+WorkingDirectory=/home/dsh
+
+# Choose one mode:
+#   --npx  runs `npx @deepseek-ai/dsh web` (downloads the package from npm at start)
+#   --web  runs `pnpm dsh web` in the directory given by --path
+ExecStart=/usr/local/bin/dsh-start.sh --npx
+# ExecStart=/usr/local/bin/dsh-start.sh --web --path /opt/deepseek-harness
+
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target
